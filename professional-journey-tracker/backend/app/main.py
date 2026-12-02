@@ -52,7 +52,15 @@ app.include_router(dashboard.router, prefix=API_PREFIX)
 app.include_router(metadata.router, prefix=API_PREFIX)
 
 
-# ── Health (no auth) ─────────────────────────────────────────────────────────
+# ── Root & Health (no auth) ───────────────────────────────────────────────────
+@app.get("/", tags=["health"])
+async def root():
+    return {
+        "message": "CareerDairy API is running",
+        "status": "ok",
+    }
+
+
 @app.get("/api/health", tags=["health"])
 def health():
     db_ok = check_db_connection()
